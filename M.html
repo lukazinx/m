@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Convite Fofo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fef3f3;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .bear {
+      font-size: 5rem;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8em;
+      color: #444;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    #yesBtn {
+      background-color: #ffd369;
+      color: #333;
+    }
+
+    #noBtn {
+      background-color: #f67280;
+      color: #fff;
+      position: relative;
+    }
+
+    #noBtn:hover {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .stars {
+      position: absolute;
+      font-size: 20px;
+      animation: sparkle 1.5s forwards;
+    }
+
+    @keyframes sparkle {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2) translateY(-150px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bear">🐻</div>
+  <h1>Quer ser minha companhia pra um final de semana incrível?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Topo 😍</button>
+    <button id="noBtn">Jamais!</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      const rect = yesBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top;
+
+      for (let i = 0; i < 20; i++) {
+        createStar(centerX, centerY);
+      }
+    });
+
+    function createStar(x, y) {
+      const star = document.createElement("div");
+      star.classList.add("stars");
+      star.innerText = "✨";
+
+      const offsetX = (Math.random() - 0.5) * 200;
+      const offsetY = -Math.random() * 200;
+
+      star.style.left = `${x}px`;
+      star.style.top = `${y}px`;
+      star.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(1)`;
+
+      document.body.appendChild(star);
+
+      setTimeout(() => {
+        star.remove();
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
